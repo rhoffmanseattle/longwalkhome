@@ -1,5 +1,5 @@
 ---
-title: The Canon PowerShot Pro1 (2004) Might Be the Most Fun $60 I've Spent
+title: "The Canon PowerShot Pro1 (2004) Might Be the Most Fun $60 I've Spent"
 date: 2026-07-16
 ---
 
