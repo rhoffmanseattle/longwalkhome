@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Scheduled function (daily-rebuild) lives here. It POSTs to the build hook
+# in the NETLIFY_BUILD_HOOK env var every day at 15:00 UTC so the home feed
+# picks up new photos from photo.longwalkhome.net without a manual push.
+[functions]
+  directory = "netlify/functions"

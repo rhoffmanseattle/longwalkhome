@@ -56,8 +56,11 @@ verify with a local `npm run build` before pushing.
 - Cloudflare Pages was considered but DNS lives at Netlify, so Netlify hosts (its 100 GB/month free bandwidth is sufficient).
 - Ryan's related projects: shouldyoubuythiscamera.com, slicer.longwalkhome.net, seen.longwalkhome.net, photo.longwalkhome.net (repo: github.com/rhoffmanseattle/Photo-App, security-audited clean July 2026, was private), parkbound.app.
 
-## Open items
+## Scheduled rebuild
 
-- Scheduled daily rebuild for fresh photos (needs a Netlify build hook URL from Ryan).
+- `netlify/functions/daily-rebuild.mjs` is a Netlify scheduled function (15:00 UTC daily) that POSTs to the build hook in the `NETLIFY_BUILD_HOOK` env var, so new photos appear without a manual push. Hook URL is set in the Netlify UI env vars, never committed.
+- Photo pipeline order matters: Flickr upload → photo added to a Flickr album (album membership is what gets a photo into the photo app's feed) → photo app build → blog build.
+
+## Open items
 - `hello-world.md` scaffold post still published; Ryan may want it removed.
 - Sandbox note: local builds must run on the VM's local disk (`/tmp`), not the mounted folder (npm is unusably slow there), and `/tmp` may be wiped between commands — recreate and reinstall as needed (`npm install` takes ~5-30s).
