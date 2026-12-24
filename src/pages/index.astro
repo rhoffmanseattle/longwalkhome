@@ -31,12 +31,12 @@ const fmt = (d: Date) =>
 ---
 
 <Base description="Long Walk Home — writing and photos by Ryan Hoffman">
-  <div class="feed-filter" data-active="all">
+  <div class="feed-filter" data-active="posts">
     <div class="slider-thumb"></div>
-    <button type="button" class="filter-btn" data-filter="posts" aria-pressed="false">Posts</button>
-    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Posts + Pics</button>
+    <button type="button" class="filter-btn active" data-filter="posts" aria-pressed="true">Posts</button>
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="false">Posts + Pics</button>
   </div>
-  <ul class="feed">
+  <ul class="feed filter-posts-only">
     {
       items.map((item) =>
         item.type === 'post' ? (
@@ -90,7 +90,7 @@ const fmt = (d: Date) =>
     };
 
     const saved = localStorage.getItem(STORAGE_KEY);
-    applyFilter(saved === 'posts' ? 'posts' : 'all');
+    applyFilter(saved === 'all' ? 'all' : 'posts');
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
