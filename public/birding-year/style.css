@@ -57,10 +57,17 @@
 .bx .bx-clips iframe{display:block;border:0;width:100%;aspect-ratio:16/9;border-radius:var(--radius);background:#000}
 .bx .bx-clips figure{margin:0}
 .bx figcaption{font-size:.9rem;color:var(--color-muted);margin-top:.35rem}
+.bx .bx-side .gear a,.bx figcaption a,.bx .bx-cams a{color:var(--color-accent)}
+.bx .bx-cams{list-style:none;margin:0;padding:0}
+.bx .bx-cams li{display:grid;grid-template-columns:minmax(0,1fr) 10rem 8rem;gap:.1rem 1rem;align-items:baseline;padding:.6rem 0;border-bottom:1px solid var(--color-border)}
+.bx .bx-cams span{color:var(--color-muted);font-size:.92rem}
+.bx .bx-cams .lk{display:flex;gap:1rem}
 @media(max-width:46rem){
 .bx .bx-stage{grid-template-columns:minmax(0,1fr);gap:1rem}
 .bx .bx-frame{height:auto}
 .bx .bx-frame img{max-height:62vh}
+.bx .bx-cams li{grid-template-columns:minmax(0,1fr) auto}
+.bx .bx-cams strong{grid-column:1/-1}
 .bx .bx-heat{grid-template-columns:repeat(24,minmax(0,1fr));gap:1px}
 .bx .bx-heat .nm{grid-column:1/-1;padding-top:.45rem;line-height:1.2}
 .bx .bx-heat .pad{display:none}

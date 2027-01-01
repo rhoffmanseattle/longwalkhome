@@ -23,12 +23,25 @@ const stack = () => { // restack dots when the strip is narrow, so none overlap
   year.style.height = 20 * (top + 1) + 14 + 'px';
 };
 addEventListener('resize', stack); stack();
+const cams = window.CAMS, camOf = (g) => cams.find((c) => g.split(', ')[0].replace(' with teleconverter', '') === c.k);
+const gear = (g) => { // the camera's name links to its page; the lens stays plain text
+  const c = camOf(g), line = el('p', { className: 'gear' });
+  c ? line.append(el('a', { href: c.review || c.prices, textContent: c.k }), g.slice(c.k.length)) : line.append(g);
+  return line;
+};
+cams.forEach((c) => {
+  const n = A.filter((p) => camOf(p.g) === c).length, count = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+  const links = [['Review', c.review], ['Prices', c.prices]].filter((l) => l[1]).map(([t, href]) => {
+    const a = el('a', { href, textContent: t }); a.setAttribute('aria-label', `${c.n}: ${t.toLowerCase()}`); return a;
+  });
+  $('#cams').append(el('li', {}, el('strong', { textContent: c.n }), el('span', { textContent: count(n, 'photo') + (c.clips ? `, ${count(c.clips, 'video')}` : '') }), el('span', { className: 'lk' }, ...links)));
+});
 function show(i) {
   cur = (i + A.length) % A.length; const p = A[cur];
   const im = $('#big'); im.src = ph(p.f); im.alt = p.n;
   const side = $('#side'); side.replaceChildren(
     el('p', { className: 'date', textContent: long(new Date(p.d + 'T12:00:00Z')) + ', 2026' }),
-    el('h3', { textContent: p.n }), el('p', { className: 'gear', textContent: p.g }));
+    el('h3', { textContent: p.n }), gear(p.g));
   if (p.cap) side.append(el('blockquote', { textContent: p.cap }));
   else side.append(el('div', { className: 'bx-slot' }, el('b', { textContent: 'Your caption' }), p.guess ? 'Species name is my guess. Please confirm.' : 'No caption in Lightroom yet.'));
   if (by[p.sp]) side.append(el('p', { className: 'gear', textContent: `The yard microphone heard this species on ${by[p.sp].k} of ${D.days} days.` }));
