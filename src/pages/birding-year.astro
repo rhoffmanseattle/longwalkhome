@@ -1,0 +1,53 @@
+---
+// Unlisted for now: nothing links here, and public/_headers asks search engines to skip it.
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Birding year">
+  <link rel="stylesheet" href="/birding-year/style.css" />
+  <div class="bx">
+<div class="bx-col"><h1>[Your title]</h1></div>
+<div class="bx-wide bx-hero"><img src="/birding-year/photos/annas-takeoff.jpg" alt="A male Anna's hummingbird lifting off, wings spread, throat flashing pink"></div>
+<div class="bx-col"><div class="bx-slot"><b>You write: how you got started</b>Opening section, before any of the interactive pieces.</div></div>
+
+<section><div class="bx-wide"><h2>The year in photos</h2><p class="bx-note">Each dot is a photo, placed on the day it was taken in 2026.</p>
+<div class="bx-stage"><div class="bx-frame"><img id="big" alt=""></div><div><div class="bx-side" id="side" aria-live="polite"></div><div class="bx-step"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div></div></div>
+<div class="bx-year" id="year"></div><div class="bx-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
+<div class="bx-col"><div class="bx-slot"><b>You write: steps along the way</b>The cameras, the walks, the Kentucky trip, whatever the photos bring up.</div></div></section>
+
+<section><div class="bx-wide"><h2>A growing list</h2><p class="bx-note">Every species seen and logged in eBird, counted on the day it was first logged. The first 12 were catch-up entries on May 25 for birds seen earlier.</p>
+<div class="bx-row" id="places" role="group" aria-label="Filter by place"></div>
+<p class="bx-read" id="liferead" aria-live="polite"></p>
+<div class="bx-life" id="life"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill"/><path class="line"/></svg></div><div class="bx-ticks" id="lifeticks"></div>
+<div class="bx-scroll" tabindex="0" aria-label="Life list"><table><thead><tr><th><span>Species</span></th><th><span>First seen</span></th><th><span>Where</span></th></tr></thead><tbody id="lifetb"></tbody></table></div></div>
+<div class="bx-col"><div class="bx-slot"><b>You write: the list</b>The first ones, the trips, the bird you didn't expect.</div></div></section>
+
+<section><div class="bx-wide"><h2>A day in the yard</h2><p class="bx-note">When a backyard microphone running BirdNET-Go picked up each species, September 30 to December 31. The stronger the green, the closer to that bird's own busiest hour.</p>
+<p class="bx-read" id="heatread" aria-live="polite"></p><div class="bx-heat" id="heat"></div>
+<div class="bx-key"><span>Quiet</span><span class="ramp"></span><span>Busiest hour</span></div></div>
+<div class="bx-col"><div class="bx-slot"><b>You write: setting up the microphone</b>Why you started listening as well as looking.</div></div></section>
+
+<section><div class="bx-wide"><h2>Press play</h2><p class="bx-note">Fifteen seconds each, recorded by the same microphone.</p><div class="bx-sounds" id="sounds"></div></div></section>
+
+<section><div class="bx-wide"><h2>Every day since the microphone went up</h2><p class="bx-note">A detection is one moment when the software recognized a call. One chatty bird can make hundreds.</p>
+<div class="bx-row"><select id="sp" aria-label="Species"></select><button type="button" data-sp="Pine Siskin">Pine Siskin</button><button type="button" data-sp="Cedar Waxwing">Cedar Waxwing</button><button type="button" data-sp="Barred Owl">Barred Owl</button><button type="button" data-sp="">Show all</button></div>
+<p class="bx-read" id="barread" aria-live="polite"></p><div class="bx-bars" id="bars"></div><div class="bx-ticks" id="ticks"></div></div></section>
+
+<section><div class="bx-wide"><h2>How many species, really?</h2><p class="bx-note">The software guesses, and sometimes it guesses wrong. Ask for more evidence and the list shrinks.</p>
+<div class="bx-row"><span class="bx-big" id="count"></span><span>species heard <span id="minlab"></span></span><input type="range" id="min" min="1" max="60" value="5" aria-label="Minimum number of days heard"></div>
+<div class="bx-scroll" tabindex="0" aria-label="Species table"><table><thead><tr><th data-k="n"><button type="button">Species</button></th><th class="n" data-k="k"><button type="button">Days heard</button></th><th class="n" data-k="t"><button type="button">Detections</button></th><th><button type="button" disabled style="color:inherit;cursor:default">Photo</button></th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+
+<section><div class="bx-wide"><h2>Two lists</h2><p class="bx-note">Birds seen, from eBird, beside birds heard by the microphone. Pick a group to see who's in it.</p>
+<div class="bx-row bx-groups" id="groups"></div><p class="bx-names" id="names" aria-live="polite"></p></div></section>
+
+<section><div class="bx-wide"><h2>Snow day, December 20</h2><p class="bx-note">Silent clips for now. Each one can become a YouTube embed.</p><div class="bx-clips">
+<figure><video controls muted loop playsinline preload="metadata" poster="/birding-year/clips/junco-wire.jpg" src="/birding-year/clips/junco-wire.mp4"></video><figcaption>Dark-eyed Junco</figcaption></figure>
+<figure><video controls muted loop playsinline preload="metadata" poster="/birding-year/clips/junco-birdhouse.jpg" src="/birding-year/clips/junco-birdhouse.mp4"></video><figcaption>Dark-eyed Junco</figcaption></figure>
+<figure><video controls muted loop playsinline preload="metadata" poster="/birding-year/clips/feeder.jpg" src="/birding-year/clips/feeder.mp4"></video><figcaption>Finches and juncos at the feeder</figcaption></figure>
+<figure><video controls muted loop playsinline preload="metadata" poster="/birding-year/clips/hummingbird.jpg" src="/birding-year/clips/hummingbird.mp4"></video><figcaption>Hummingbird, fluffed up against the cold</figcaption></figure></div></div></section>
+
+<div class="bx-col"><div class="bx-slot"><b>You write: what it changed</b>Its impact on your life.</div><div class="bx-slot"><b>You write: next steps</b>Closing section.</div></div>
+</div>
+  <script is:inline src="/birding-year/data.js"></script>
+  <script is:inline src="/birding-year/app.js"></script>
+</Base>
