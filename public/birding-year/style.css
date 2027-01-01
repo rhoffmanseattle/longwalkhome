@@ -54,7 +54,7 @@
 .bx input[type=range]{flex:1;min-width:12rem;accent-color:var(--color-accent);height:2.5rem}
 .bx .bx-big{font-size:3.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .bx .bx-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
-.bx .bx-clips video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:#000}
+.bx .bx-clips iframe{display:block;border:0;width:100%;aspect-ratio:16/9;border-radius:var(--radius);background:#000}
 .bx .bx-clips figure{margin:0}
 .bx figcaption{font-size:.9rem;color:var(--color-muted);margin-top:.35rem}
 @media(max-width:46rem){
